@@ -33,3 +33,15 @@ Apply [static analysis](../static-analysis.md). List effective rules, both compl
 ## Known gaps
 
 <Controls that are missing, advisory or unproven.>
+
+## Effective lint rules by language
+
+For each row below, record the rule or tool, severity, files checked,
+exception, fault diagnostic and enforcement point. Explain every gap.
+
+- Public API documentation, parameter names and return values
+- Import grouping, duplicate imports and safe declaration ordering
+- Framework conventions, type safety and nested conditionals
+- Cyclomatic and cognitive complexity with separate function limits
+- Unused local names, exports, files, assets and dependencies in both modes
+- Duplicated code and baseline debt

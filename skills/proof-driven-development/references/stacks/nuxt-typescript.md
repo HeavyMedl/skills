@@ -129,7 +129,7 @@ Run with JUnit reports, this skill's trace script covers these.
 A second inspection used [ESLint](https://eslint.org/docs/latest/use/command-line-interface)
 `--print-config` on Vue and server TypeScript. Both registered Vue, Nuxt,
 TypeScript ESLint, Import, JSDoc and Perfectionist and rejected nested
-ternaries. Rules included consistent type imports, JSDoc warnings and natural import sorting. Neither enabled [complexity](https://eslint.org/docs/latest/rules/complexity)
+ternaries. Rules included consistent type imports, JSDoc public API, parameter and return warnings and Perfectionist natural ordering for imports, members, keys and enums. Neither enabled [complexity](https://eslint.org/docs/latest/rules/complexity)
 or SonarJS rules. A separate CI scanner leaves server rules unverified.
 
 For Stage 3 configure that rule and [sonarjs/cognitive-complexity](https://github.com/SonarSource/SonarJS)

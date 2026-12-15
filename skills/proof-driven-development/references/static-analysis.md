@@ -13,6 +13,10 @@ Record any missing capability and its impact. Use the agreed adoption stage.
    resolved presets, plugins, enabled rule names, severities, overrides and
    the warning policy. Include framework rules, unsafe operations, ignored
    results, unused locals and confusing nested conditionals where supported.
+   Require public API documentation checks, parameter and return validation,
+   import grouping and safe declaration ordering where supported. Identify constructs
+   whose order changes behavior or binary layout. Preserve those orders.
+   Probe missing docs, a stale parameter, a missing return and unsorted imports.
 3. Check the actual command and its exit status. Record local diagnostics,
    uploaded reports, server quality profiles and required checks separately.
    An installed plugin or scanner is insufficient evidence of enforcement.

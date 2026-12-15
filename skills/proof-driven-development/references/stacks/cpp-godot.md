@@ -52,3 +52,14 @@ at runtime. Unused functions do not cover orphan assets, unused packages or
 all dead script code. Lock hashes detect changes, not dependency usage.
 C++ cognitive analysis leaves other languages uncovered. Unit coverage for
 portable rules says nothing about rendered frames or mobile input latency.
+
+## Documentation and ordering
+
+Check public headers with [Doxygen](https://www.doxygen.nl/manual/config.html).
+Enable WARN_IF_UNDOCUMENTED, WARN_IF_DOC_ERROR, WARN_IF_INCOMPLETE_DOC and
+WARN_NO_PARAMDOC. Fail on warnings. Document file and namespace scope so
+free functions are checked. Test a mismatched parameter and a missing return.
+Use Ruff D100 through D103 for public Python docstrings and I for imports.
+Use clang-format SortIncludes and GDToolkit class definition ordering.
+Preserve C++ data member, enum and initializer order. Verify framework
+callbacks separately. These checks cannot establish documentation accuracy.
