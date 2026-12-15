@@ -1,0 +1,12 @@
+{
+  "name": "heavymedl",
+  "description": "Personal development skills",
+  "owner": { "name": "HeavyMedl" },
+  "plugins": [
+    {
+      "name": "dev-skills",
+      "source": "./",
+      "description": "Development skills for coding agents on any stack. Behaviors trace to tests, decisions to sources, and rules to checks."
+    }
+  ]
+}

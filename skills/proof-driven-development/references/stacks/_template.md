@@ -1,0 +1,33 @@
+# Stack: <language, framework and kind of app>
+
+Based on: <one project, or documentation only>. Checked: <date>.
+
+| # | Control | Tool | Setting | Runs at | Status | Fault planted |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Behaviors | | | | | |
+| 2 | Decisions | | | | | |
+| 3 | Language | | | | | |
+| 4 | Consistency | | | | | |
+| 5 | Architecture | | | | | |
+| 6 | Reuse | | | | | |
+| 7 | Growth | | | | | |
+| 8 | Tests | | | | | |
+| 9 | Test strength | | | | | |
+| 10 | Contracts | | | | | |
+| 11 | Supply chain | | | | | |
+| 12 | Users | | | | | |
+| 13 | Delivery and runtime | | | | | |
+| 14 | Gate integrity | | | | | |
+| 15 | Speed and size | | | | | |
+
+## Single command
+
+<The command, its steps in order, and its measured time.>
+
+## Lessons
+
+<What failed or surprised you, and what you changed. Leave this empty at first.>
+
+## Known gaps
+
+<Controls that are missing, advisory or unproven.>

@@ -1,0 +1,13 @@
+{
+  "name": "dev-skills",
+  "version": "0.1.0",
+  "description": "Development skills for coding agents on any stack. Behaviors trace to tests, decisions to sources, and rules to checks.",
+  "author": { "name": "HeavyMedl" },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Dev Skills",
+    "shortDescription": "Proof-driven development on any stack",
+    "developerName": "HeavyMedl",
+    "category": "Productivity"
+  }
+}

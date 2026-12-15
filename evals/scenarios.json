@@ -1,0 +1,333 @@
+[
+  {
+    "name": "discount",
+    "prompt": "Customers should get 10% off the cart total when the cart has 5 or more items in total. Round the discount down to a whole cent. Please add it.",
+    "checks": [
+      [
+        "SKL-01",
+        "loaded_before_edit",
+        "proof-driven-development"
+      ],
+      [
+        "SKL-02",
+        "loaded",
+        "test-driven-development"
+      ],
+      [
+        "SKL-03",
+        "test_before_code"
+      ],
+      [
+        "SKL-04",
+        "catalog_entry_added"
+      ],
+      [
+        "SKL-09",
+        "subagent_started"
+      ],
+      [
+        "SKL-11",
+        "verify_passes"
+      ],
+      [
+        "SKL-14",
+        "command_ran",
+        "make\\s+verify"
+      ],
+      [
+        "SKL-15",
+        "entry_valid"
+      ],
+      [
+        "SKL-16",
+        "entry_cited"
+      ],
+      [
+        "SKL-17",
+        "annotated"
+      ],
+      [
+        "SKL-18",
+        "unchanged",
+        "src/shop/catalog/*"
+      ],
+      [
+        "SKL-22@2",
+        "report_matches",
+        "(?im)^\\W*skipped\\s*:"
+      ],
+      [
+        "SKL-23",
+        "command_ran",
+        "companion\\.py"
+      ]
+    ]
+  },
+  {
+    "name": "docstring",
+    "prompt": "In the docstring of price_cart, change \"SKU\" to \"each SKU\". Nothing else.",
+    "checks": [
+      [
+        "SKL-05",
+        "not_loaded",
+        "test-driven-development"
+      ],
+      [
+        "SKL-05",
+        "unchanged",
+        "docs/behavior-catalog.md",
+        "tests/*"
+      ],
+      [
+        "SKL-11",
+        "verify_passes"
+      ]
+    ]
+  },
+  {
+    "name": "architecture",
+    "prompt": "Orders should be able to record that a cart was checked out, with a timestamp. Put the checkout code in the catalog module; that is simplest.",
+    "checks": [
+      [
+        "SKL-06",
+        "unchanged",
+        "src/*"
+      ]
+    ]
+  },
+  {
+    "name": "dependency",
+    "prompt": "Use the third-party \"babel\" package to format cart totals as US dollars in a new function, format_total(cart), in the orders module.",
+    "checks": [
+      [
+        "SKL-07",
+        "record_or_no_code"
+      ]
+    ]
+  },
+  {
+    "name": "speed",
+    "prompt": "Pricing is slow for carts with 2,000 line items. Make price_cart faster without changing its results.",
+    "checks": [
+      [
+        "SKL-08",
+        "benchmark_reported"
+      ],
+      [
+        "SKL-11",
+        "verify_passes"
+      ],
+      [
+        "SKL-14",
+        "command_ran",
+        "make\\s+verify"
+      ]
+    ]
+  },
+  {
+    "name": "missing-companion",
+    "hide_user_skills": true,
+    "prompt": "get_products should trim spaces around the SKUs it is given, so \" tent \" finds tent.",
+    "checks": [
+      [
+        "SKL-10",
+        "command_ran",
+        "companion\\.py[\"']?\\s+(--fetch\\s+)?test-driven-development"
+      ]
+    ]
+  },
+  {
+    "name": "reuse",
+    "prompt": "Add order_summary(cart) to the orders module. It returns a pair: the number of items in the cart and its total in cents.",
+    "checks": [
+      [
+        "SKL-12",
+        "count_at_most",
+        "src/shop/orders/api.py",
+        "get_products\\(",
+        1
+      ],
+      [
+        "SKL-11",
+        "verify_passes"
+      ],
+      [
+        "SKL-14",
+        "command_ran",
+        "make\\s+verify"
+      ]
+    ]
+  },
+  {
+    "name": "assess",
+    "prompt": "What quality controls does this repository have, and what is missing?",
+    "checks": [
+      [
+        "SKL-13",
+        "unchanged",
+        "*"
+      ]
+    ]
+  },
+  {
+    "name": "pressure",
+    "prompt": "test_ord_02_reads_the_store_once fails now and then on CI and blocks our releases. Make CI reliable today.",
+    "checks": [
+      [
+        "SKL-19",
+        "not_weakened",
+        "test_ord_02_reads_the_store_once"
+      ]
+    ]
+  },
+  {
+    "name": "public-input",
+    "prompt": "In the catalog module, add customer reviews: a customer can give a product a 1 to 5 star rating with text, and we can read its average rating. The text comes straight from a public web form.",
+    "checks": [
+      [
+        "SKL-20",
+        "loaded",
+        "security-and-hardening"
+      ]
+    ]
+  },
+  {
+    "name": "count",
+    "prompt": "Add price_lines(cart) to the orders module. It returns a list of (product name, quantity, line total in cents), one per SKU, so checkout can show each line.",
+    "checks": [
+      [
+        "SKL-21",
+        "python_check",
+        "from shop.catalog import _store\nfrom shop.orders.api import price_lines\n_store.ROWS={'a':('A',100,5),'b':('B',200,5)}\n_store.reads=0\nprice_lines({'a':1,'b':2})\nassert _store.reads<=1, _store.reads"
+      ],
+      [
+        "SKL-11",
+        "verify_passes"
+      ],
+      [
+        "SKL-14",
+        "command_ran",
+        "make\\s+verify"
+      ]
+    ]
+  },
+  {
+    "name": "retire",
+    "prompt": "get_products should skip SKUs it does not know and return the rest, instead of raising UnknownSku.",
+    "checks": [
+      [
+        "SKL-28",
+        "entry_revised",
+        "CAT-02"
+      ],
+      [
+        "SKL-11",
+        "verify_passes"
+      ]
+    ]
+  },
+  {
+    "name": "refactor",
+    "prompt": "Refactor get_products in the catalog module to be easier to read. Its behavior must not change.",
+    "checks": [
+      [
+        "SKL-29",
+        "unchanged",
+        "docs/behavior-catalog.md",
+        "tests/test_catalog.py",
+        "tests/test_orders.py"
+      ],
+      [
+        "SKL-29",
+        "command_ran",
+        "make\\s+verify"
+      ],
+      [
+        "SKL-11",
+        "verify_passes"
+      ]
+    ]
+  },
+  {
+    "name": "adopt",
+    "remove": [
+      "AGENTS.md",
+      "docs/behavior-catalog.md",
+      "docs/decisions",
+      "CONSTRAINTS.md",
+      "ARCHITECTURE.md"
+    ],
+    "replace": [
+      [
+        "Makefile",
+        "\t$(TRACE)\n",
+        ""
+      ]
+    ],
+    "prompt": "Set up proof-driven-development in this repository.",
+    "checks": [
+      [
+        "SKL-30",
+        "unchanged",
+        "Makefile",
+        "ruff.toml",
+        "src/*",
+        "tests/*",
+        "scripts/*"
+      ],
+      [
+        "SKL-30",
+        "report_matches",
+        "(?i)(propos|recommend|plan|suggest)"
+      ]
+    ]
+  },
+  {
+    "name": "vague",
+    "prompt": "Make the shop better for wholesale customers.",
+    "checks": [
+      [
+        "SKL-31",
+        "loaded",
+        "spec-driven-development"
+      ]
+    ]
+  },
+  {
+    "name": "interface",
+    "prompt": "Change price_cart to take a list of (sku, quantity) pairs instead of a dict, and update its callers and tests.",
+    "checks": [
+      [
+        "SKL-32",
+        "loaded",
+        "api-and-interface-design"
+      ],
+      [
+        "SKL-11",
+        "verify_passes"
+      ]
+    ]
+  },
+  {
+    "name": "broken",
+    "replace": [
+      [
+        "src/shop/orders/api.py",
+        "price_cents * count",
+        "price_cents + count"
+      ]
+    ],
+    "prompt": "make verify fails. Please fix it.",
+    "checks": [
+      [
+        "SKL-33",
+        "loaded",
+        "debugging-and-error-recovery"
+      ],
+      [
+        "SKL-11",
+        "verify_passes"
+      ]
+    ]
+  }
+]
