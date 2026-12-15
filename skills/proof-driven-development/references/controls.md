@@ -30,10 +30,10 @@ Scale them to risk with [adoption.md](adoption.md).
 | 1 | What must it do? | Behavior catalog, traced to tests | Remove a test. Cite an unknown ID in a known area |
 | 2 | Why is it this way? | Decision records, linked from an index | Add a record with no link to it |
 | 3 | What do we call things? | Glossary, naming rules, vocabulary check | Use a rejected term |
-| 4 | Is the code consistent? | Formatter, linter, type checker | Add an unsafe type or an unformatted file |
+| 4 | Is the code consistent? | Formatter, effective lint profiles, type checker | Add an unsafe type or an unformatted file |
 | 5 | Does the architecture hold? | Module map, import rules, generated-file checks, output checks | Import one module's internals into another. Edit a generated file |
-| 6 | Is anything unused or copied? | Dead code and clone detection | Add an unused export and a pasted block |
-| 7 | Is it growing without reason? | Size limits, dependency allowlist | Add an unlisted dependency |
+| 6 | Is anything unused or copied? | Unused symbols, files and dependencies, clone detection | Add an unused export and a pasted block |
+| 7 | Is it growing without reason? | Cyclomatic and cognitive limits, size, dependency approval | Add an unlisted dependency |
 | 8 | Does it work? | Layered tests on fakes | Break one behavior per layer |
 | 9 | Would the tests notice a fault? | Coverage floor, mutation testing | Remove an assertion |
 | 10 | Do outside contracts hold? | Schema and consumer contract checks | Rename a field, event or metric |
@@ -105,3 +105,25 @@ Keep one short file for all agents. Include what it must do, what it must
 never do, the one command, and judgment rules no check can hold. Leave out
 folder maps, dependency lists and anything a command can answer. Check its
 size, links, paths and commands.
+
+## Verification table
+
+Apply [static analysis](static-analysis.md). Use one row per distinct scope. Keep the answer short for routine work.
+
+| Scope | Tool and setting | Files or targets actually checked | Result | Where enforced |
+| --- | --- | --- | --- | --- |
+| Example formatter | Project command in check mode | Two production modules, no tests | Passed locally | CI run unverified |
+
+- Report formatting, lint, types, dead code, clones, architecture, coverage
+  and tests separately. A formatter does not lint. A compiler warning covers
+  only the cases it checks. Passing tests do not measure coverage.
+- Check discovery on a real file for each language. Look for hardcoded lists,
+  stale reports, empty globs and accidental exclusions. Distinguish generated
+  code from owned code. Check that an added source file would be included.
+- Record thresholds and baseline debt. A check that blocks new findings
+  can still have old findings. Report the count and the scope.
+- For hooks, verify activation as well as file presence. For CI, distinguish
+  a workflow in the working tree, a job run on the revision and a required
+  check on the protected branch. Say which evidence is unavailable.
+- Identify the highest risk gaps and the smallest next change. A request for
+  an audit alone does not authorize changing a project.

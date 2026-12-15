@@ -3,8 +3,6 @@
 Based on: one server-rendered content app. Checked: 2026-12-15, from its
 configuration. Figures are left out on purpose.
 
-This is an example. Its numbers fit that app and no other.
-
 | # | Control | Tool | Setting | Runs at | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Behaviors | Markdown catalog, script | Test titles start with IDs | Push, CI | Blocking from test to entry only |
@@ -40,8 +38,6 @@ services sit behind adapters in `server/`. Import rules hold the split. The
 catalog groups behaviors by area, and no check ties an area to a folder.
 
 ## Techniques
-
-How the tools above are used. Each one carries a principle that fits any stack.
 
 **Types and boundaries**
 
@@ -127,3 +123,16 @@ How the tools above are used. Each one carries a principle that fits any stack.
 - **Citations were read from source,** so a skipped test still counted.
 
 Run with JUnit reports, this skill's trace script covers these.
+
+## Lint evidence and additions
+
+A second inspection used [ESLint](https://eslint.org/docs/latest/use/command-line-interface)
+`--print-config` on Vue and server TypeScript. Both registered Vue, Nuxt,
+TypeScript ESLint, Import, JSDoc and Perfectionist and rejected nested
+ternaries. Rules included consistent type imports, JSDoc warnings and natural import sorting. Neither enabled [complexity](https://eslint.org/docs/latest/rules/complexity)
+or SonarJS rules. A separate CI scanner leaves server rules unverified.
+
+For Stage 3 configure that rule and [sonarjs/cognitive-complexity](https://github.com/SonarSource/SonarJS)
+from eslint-plugin-sonarjs. Verify both limits. Recheck `knip` and
+[`knip --production`](https://knip.dev/features/production-mode) before
+relying on row 6. The second inspection did not confirm Knip.

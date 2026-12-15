@@ -221,6 +221,18 @@ class TraceTest(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn(message, output)
 
+    def test_skl_34_shared_report_cannot_prove_two_layers(self):
+        report = "<testsuite><testcase name='CTX-02: answers'/></testsuite>"
+        catalog = entry(proof="unit, system")
+        code, output = self.run_trace(catalog, "--junit", "system=*.xml", junit=report)
+        self.assertEqual(code, 2, output)
+        self.assertIn("system and unit", output)
+        Path("system.xml").write_text(report, encoding="utf-8")
+        code, output = self.run_trace(
+            catalog, "--junit", "system=system.xml", junit=report
+        )
+        self.assertEqual(code, 0, output)
+
     def test_only_passed_junit_tests_count(self):
         for child, expected in (
             ("", 0),

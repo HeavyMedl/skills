@@ -257,6 +257,7 @@ def parse_source(value):
 def collect(sources, reader, find, parser):
     """Return the (layer, place, ID, revision) citations in the sources."""
     citations = []
+    reports = {}
     for layer, path in sources:
         files = [
             f for f in sorted(glob.glob(path, recursive=True)) if Path(f).is_file()
@@ -265,6 +266,13 @@ def collect(sources, reader, find, parser):
             parser.error(f"no files match {path}")
         for name in files:
             try:
+                if reader is read_junit:
+                    previous = reports.setdefault(Path(name).resolve(), layer)
+                    if previous != layer:
+                        parser.error(
+                            f"{name} assigned to {previous} and {layer}. "
+                            "Generate separate JUnit reports per layer."
+                        )
                 texts = reader(name)
             except (OSError, UnicodeDecodeError, ElementTree.ParseError) as error:
                 parser.error(f"cannot read {name}: {error}")

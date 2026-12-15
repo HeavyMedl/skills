@@ -2,6 +2,8 @@
 
 Based on: <one project, or documentation only>. Checked: <date>.
 
+Apply [static analysis](../static-analysis.md). List effective rules, both complexity measures and unused code scopes by language.
+
 | # | Control | Tool | Setting | Runs at | Status | Fault planted |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Behaviors | | | | | |

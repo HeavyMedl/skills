@@ -2,14 +2,18 @@
 
 1. Assess first, with [controls.md](controls.md). Agree on the risk level and
    stage with the user.
-2. Map the stage's controls to this stack. Prefer a tool already installed,
+2. Apply [static analysis](static-analysis.md) by stage. Prefer a tool already installed,
    then the ecosystem's standard tool, then a small script. Check current
    official documentation before you configure it.
-3. Show the proposed tools, dependencies and limits. Wait for agreement.
+3. Show the proposed tools, dependencies and limits. Reuse explicit approval
+   already given. Ask only about unresolved scope. Record what stays local.
 4. Add one control at a time. Baseline existing violations, and block new
    ones.
 5. **Prove each control.** Plant a violation and watch the check fail. Remove
-   it and watch the check pass. Until then, call the control unproven.
+   it and watch the check pass. Confirm the intended diagnostic, not just
+   a failing exit code. Use disposable copies for fault probes. Confirm the
+   full command propagates failures and fails on missing inputs. Until then,
+   call the control unproven.
 6. Put every local check behind one command. Hooks, CI and agents all run it.
 7. Record each tool choice and limit in a decision record.
 8. Name `proof-driven-development` in the repository's `AGENTS.md`, and check
@@ -22,7 +26,8 @@
 
 It is done when every active behavior has proof or is a listed gap, every new
 gate has failed once on a planted violation, and the one command passes locally
-and in CI.
+and in CI. When publishing is outside scope, finish local verification and
+mark hosted enforcement unverified. Do not push as a side effect of adoption.
 
 ## Stages
 
@@ -32,7 +37,7 @@ Add controls in stages. Stop where the risk stops.
 | --- | --- | --- |
 | 1. Feedback | One command, formatter, linter, types, tests, secret scan, hooks, CI, short agent guidance | Prototypes and scripts |
 | 2. Memory | Behavior catalog with tracing, decision records, architecture map, glossary | Anything more than one session or person will change |
-| 3. Restraint | Dead code, clones, size limits, dependency allowlist, import rules | Code that agents change often |
+| 3. Restraint | Dead code, clones, cyclomatic and cognitive complexity, size limits, dependency allowlist, import rules | Code that agents change often |
 | 4. Proof | Mutation testing, contract checks, benchmarks, failure tests, deployed smoke, gate checks | Production services |
 
 Security, accessibility and data rules follow the product's exposure, not the

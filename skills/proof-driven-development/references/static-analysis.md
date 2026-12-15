@@ -1,0 +1,47 @@
+# Static analysis across stacks
+
+Use this checklist during assessment, adoption and changes to build or lint
+configuration. Preserve the purpose of each check when the stack changes.
+Record any missing capability and its impact. Use the agreed adoption stage.
+
+## Stage 1 and above
+
+1. Inventory production, tests, build tools, content scripts and generated
+   outputs. Identify entry points, runtime registration and exclusions.
+   Inspect the effective configuration on a real file in each scope.
+2. Require separate evidence for formatting, lint and type safety. Identify
+   resolved presets, plugins, enabled rule names, severities, overrides and
+   the warning policy. Include framework rules, unsafe operations, ignored
+   results, unused locals and confusing nested conditionals where supported.
+3. Check the actual command and its exit status. Record local diagnostics,
+   uploaded reports, server quality profiles and required checks separately.
+   An installed plugin or scanner is insufficient evidence of enforcement.
+
+## Stage 3 and above
+
+- Gate **cyclomatic complexity** (independent control paths) and **cognitive
+  complexity** (difficulty following flow, including nesting) per function
+  where supported. Measure both. File length and nesting depth alone cannot
+  establish either score. Record analyzer versions, variants, treatment of
+  macros and thresholds. Compare a flat series of decisions with a deeply
+  nested function. Confirm each gate can fail independently.
+- Check dead code beyond unused locals. Look for unused functions, exports,
+  unreachable files, unreferenced resources, unused dependencies and missing
+  declarations. Run both production and whole-project analysis. Plant an
+  export used only by tests. Explain dynamic entry points individually.
+  Report gaps per category, including when a stack lacks a reliable tool.
+- Enforce clone detection, size limits, dependency approval and module
+  boundaries separately. Probe cross-file copies and forbidden imports.
+  Check that new files enter the build and scans. Detect empty inputs.
+- Start with measured values. Refactor outliers or record narrow exceptions
+  with reasons and removal conditions. Reject new debt and stale exceptions.
+  Keep threshold changes reviewable. Never raise a limit to pass a change.
+
+## Proof
+
+For each applicable row in the [verification table](controls.md#verification-table)
+record the scope, command, effective rule, limit, baseline and enforcement
+point. Save the expected diagnostic from a disposable fault and the passing
+rerun. A tool that silently skips the fixture leaves that scope unproven.
+Link the chosen tools' documentation from the stack recipe. Review gaps
+before claiming a stage complete.

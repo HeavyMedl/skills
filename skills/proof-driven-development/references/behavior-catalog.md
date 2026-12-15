@@ -62,7 +62,10 @@ It needs Python 3.9 or later. It fails on missing proof in a declared layer, an
 unknown ID in a known area, a retired ID, an outdated revision, code outside its module, and a
 malformed entry. Use `--junit` in CI: it counts only tests that ran and passed.
 `--tests unit='tests/**/*.py'` is a quick look that counts any mention, even in
-a comment. `--require-code` needs an annotation for each active entry. Copy the
+a comment. Have the test runner produce a fresh report for each layer.
+The tracer rejects a report path reused across layers, including overlapping
+globs. It cannot detect copied reports or infer which layer a test exercises.
+Check the runner filters. `--require-code` needs an annotation for each active entry. Copy the
 script into the project, so CI does not depend on this skill.
 
 ### What a trace cannot show

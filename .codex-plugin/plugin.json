@@ -1,6 +1,6 @@
 {
   "name": "dev-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Development skills for coding agents on any stack. Behaviors trace to tests, decisions to sources, and rules to checks.",
   "author": { "name": "HeavyMedl" },
   "skills": "./skills/",
