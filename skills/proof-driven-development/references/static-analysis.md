@@ -41,6 +41,24 @@ Record any missing capability and its impact. Use the agreed adoption stage.
   with reasons and removal conditions. Reject new debt and stale exceptions.
   Keep threshold changes reviewable. Never raise a limit to pass a change.
 
+## Optional semantic clone review
+
+During adoption, offer similarity analysis alongside the existing clone
+check. Ask before installing a model or enabling inference. Record the
+decision. See [one local example](stacks/cpp-godot.md#semantic-clone-example).
+
+- Check language coverage, model license, download size and where source,
+  embeddings and logs go. Prefer local inference. Require separate approval
+  before sending code off the machine. Keep credentials out of local calls.
+- Start advisory at review or after required pre-push checks. Scan the
+  outgoing revision. Show file pairs and scores. Report unavailable or
+  empty scans separately from zero findings. Preserve required exit codes.
+- Plant an equivalent rewrite and a distinct pair with similar names.
+  Inspect matches by hand. Record false positives and misses, cold and warm
+  cost, timeouts and worker cleanup. Test with the provider offline.
+- Keep deterministic checks in place. A score cannot prove equivalence.
+  Consider blocking only after calibration and explicit owner approval.
+
 ## Proof
 
 For each applicable row in the [verification table](controls.md#verification-table)

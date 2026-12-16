@@ -17,8 +17,7 @@ Tie each claim to a check. Label untested judgment.
 
 ## Choose the mode
 
-- **Work:** change code in a repository that follows this method. Continue
-  below.
+- **Work:** change code. Continue below.
 - **Assess:** report what a repository has or lacks. Read
   [controls.md](references/controls.md), and change nothing.
 - **Adopt:** add controls. Read [adoption.md](references/adoption.md).
@@ -28,17 +27,18 @@ With no task, describe the modes and offer a sample prompt for each.
 
 ## Work on a change
 
-Scale the steps to the change. Text that cannot affect behavior, such as a
-comment or a typo, needs only its own checks: edit, run them, and stop. A refactor changes no behavior, but steps 5 to 8 still apply.
+For text-only edits without behavior changes, run only relevant checks.
+Refactors still need steps 5 to 9.
+
+Before builds or tool runs, follow [operations.md](references/operations.md).
 
 1. **Read** the agent guidance, full command and CI scope. Read the affected
    catalog entries, decision records and limits. Search by topic.
-2. **Define.** Update the catalog before the code when a behavior is added,
-   altered or retired, as [entry.md](references/entry.md) says.
-3. **Place.** Name the module that owns the behavior, its files, and the
-   public interfaces it uses. If it does not fit the chosen architecture, stop
-   and ask. If none is recorded, read
-   [architecture.md](references/architecture.md).
+2. **Define.** Catalog new, changed or retired behaviors before code as [entry.md](references/entry.md) says.
+3. **Place.** Name the owning module, files and public interfaces used.
+   Read [architecture.md](references/architecture.md) when the structure is
+   undocumented or you are choosing or changing the project layout.
+   Stop and ask on architecture conflicts.
 4. **Decide.** Write a record first for a new dependency, boundary, pattern or
    exception, from [the template](assets/decision-record.md). A boundary or an
    exception needs the owner's agreement, not only a record.
@@ -54,8 +54,10 @@ comment or a typo, needs only its own checks: edit, run them, and stop. A refact
    This method calls for its reviewer, so start one fresh subagent. If you
    cannot, say the review is still owed. Never count your own second look as
    one. If the review changes measured code, repeat step 6.
-8. **Report.** Run the full command and any CI checks it omits. Report actual
-   scope by language. Separate local, hosted and required checks. Name missing
+8. **Verify and clean up.** Run the full command and any CI checks it omits.
+   Recheck memory, remove scratch files and stop owned jobs.
+9. **Report.** Include scope by language, resource use and cleanup gaps.
+   Separate local, hosted and required checks. Name missing
    or empty checks for lint, types, dead code and clones. Never infer a pass.
    Add tools only as agreed. For audits and adoption use the
    [verification table](references/controls.md#verification-table).

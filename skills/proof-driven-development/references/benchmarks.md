@@ -7,6 +7,9 @@ and a correct change that doubles the cost needs a decision.
 The wider practice is called continuous benchmarking. Sources and limits are in
 [evidence.md](evidence.md).
 
+For memory, resource lifetime or repeated-use checks, follow
+[operations.md](operations.md) through teardown.
+
 ## Levels, micro to macro
 
 | Level | Measures | Run it | Misses |

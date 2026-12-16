@@ -36,6 +36,39 @@ the owner to confirm it. Do not invent one.
 Behaviors that will not settle in one module often show a wrong boundary.
 Raise that with the owner.
 
+## Choose or change a project layout
+
+Start with a task a maintainer needs to do. Where would they change a rule,
+rebuild an asset or diagnose a failed package? Use the module map and the
+closest working example. Check the stack's maintained guidance for required
+paths, discovery rules and defaults. Cite the relevant guidance and name
+which choices are local. A directory name alone cannot enforce a boundary.
+
+- Group related files by owner. Keep product-specific tools with the product.
+  Move code into a shared module when consumers need the same contract.
+- Separate editable inputs, files needed at runtime and disposable outputs.
+  Record how to rebuild shipped files. Keep required metadata and stable IDs
+  with their files. Check what gets published or loaded automatically.
+- Keep existing entry points working. For each move, list the old path, new
+  home, reason and affected callers. Skip moves that add nesting without
+  making a task clearer. Keep behavior changes separate.
+
+### Prove a move
+
+1. Inventory the actual working tree, including local edits, untracked inputs,
+   hidden metadata and ignored outputs. Record which files, tests and packages
+   the tools discover. Preserve local work and plan a reversible move.
+2. Update the map, callers, generators, discovery patterns, boundary checks,
+   hooks, automation and documentation together. Search for stale references.
+   Check that old build products stay ignored on an existing checkout.
+3. Compare the inventories by identity. Explain additions and removals. A
+   passing suite can hide a missing test directory. Exercise the moved boundary
+   with a forbidden dependency and confirm the check rejects it.
+4. Verify the exact proposed files in a clean directory without previous build
+   outputs. Run the supported entry points and inspect the resulting package
+   when applicable. Also test the existing workspace for stale paths. Report
+   any unverified paths and follow [cleanup guidance](operations.md).
+
 ## Place a new slice
 
 1. Name the behavior, then the module that owns its data or rule.

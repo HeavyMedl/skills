@@ -63,3 +63,22 @@ Use Ruff D100 through D103 for public Python docstrings and I for imports.
 Use clang-format SortIncludes and GDToolkit class definition ordering.
 Preserve C++ data member, enum and initializer order. Verify framework
 callbacks separately. These checks cannot establish documentation accuracy.
+
+## Semantic clone example
+
+One option is [jscpd](https://github.com/kucherenko/jscpd) with
+[Ollama's local embeddings API](https://docs.ollama.com/api/openai-compatibility).
+Check the installed CLI with `jscpd --help` and `jscpd --semantic-models`.
+Version 5.4.2 supports C++ and Python here. Keep GDScript on token checks.
+With the model already pulled and a trusted local server running, try this
+on selected source roots in a clean environment without API keys or proxies.
+
+```sh
+jscpd --semantic --kind semantic --semantic-url http://127.0.0.1:11434/v1 \
+  --semantic-model unclemusclez/jina-embeddings-v2-base-code \
+  --format cpp,cpp-header,python --min-tokens 50 --fail-on-empty src/
+```
+
+A local trial matched two related sound generators. It also paired a
+sound generator with a display animation. Review each pair before acting.
+Do not infer accuracy on other projects from this trial.

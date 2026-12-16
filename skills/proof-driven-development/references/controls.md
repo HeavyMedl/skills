@@ -65,9 +65,10 @@ types into public contracts, unpublished data into public responses, and
 authoring or debug code into customer builds. Check the build output as well
 as the imports.
 
-**6. Reuse.** Token matching misses renamed copies, so add a scan by meaning
-at review. Check production code apart from tests, or test-only exports look
-used.
+**6. Reuse.** Review similar logic that token matching can miss.
+Offer [optional semantic clone review](static-analysis.md#optional-semantic-clone-review)
+when the stack supports it. Check production code apart from tests, or
+test-only exports look used.
 
 **7. Growth.** Count what tends to sprawl: files, lines, exports,
 dependencies, scripts, CI jobs and docs. Search for a simplification before
