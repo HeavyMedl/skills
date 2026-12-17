@@ -5,7 +5,7 @@ description: Keeps every claim about a codebase backed by proof - behaviors trac
 
 # Proof-Driven Development
 
-Tie each claim to a check. Label untested judgment.
+Back claims with checks. Label judgments.
 
 | Claim | Proof |
 | --- | --- |
@@ -27,7 +27,7 @@ With no task, describe the modes and offer a sample prompt for each.
 
 ## Work on a change
 
-For text-only edits without behavior changes, run only relevant checks.
+For prose-only edits, run relevant checks.
 Refactors still need steps 5 to 9.
 
 Before builds or tool runs, follow [operations.md](references/operations.md).
@@ -45,6 +45,7 @@ Before builds or tool runs, follow [operations.md](references/operations.md).
 5. **Prove.** Run `test-driven-development` for any logic or behavior change.
    Cite the ID in the lowest adequate test. See it fail for the right reason.
    Reuse existing code, write the least that passes, and remove dead code.
+   For GUI layout, rendering or input, read [responsive.md](references/responsive.md).
 6. **Measure.** If the change touches a hot path, a query, a payload, a loop
    over user data, a dependency, shipped assets, build settings, startup,
    memory, concurrency or a performance limit, follow
@@ -73,10 +74,10 @@ and not from memory. Load each at its trigger, never in advance: each costs
 
 | Trigger | Skill |
 | --- | --- |
-| A behavior, constraint or record calls for a test | `test-driven-development` |
-| The request is too vague to write a behavior | `spec-driven-development` |
-| A limit is missing, or must be chosen | `constraint-driven-development` |
-| A benchmark or limit shows something slow | `performance-optimization` |
+| A test is needed | `test-driven-development` |
+| Unclear behavior | `spec-driven-development` |
+| Missing limit | `constraint-driven-development` |
+| Measured slowdown | `performance-optimization` |
 | A public or module interface changes | `api-and-interface-design` |
 | A plan or diff is high risk | `doubt-driven-development` |
 | A test or build fails for an unknown reason | `debugging-and-error-recovery` |
