@@ -63,7 +63,9 @@ slower typed checks before push.
 [architecture.md](architecture.md). Then list what must never cross: secrets into clients, internal
 types into public contracts, unpublished data into public responses, and
 authoring or debug code into customer builds. Check the build output as well
-as the imports.
+as the imports. Verify [dependency direction, cycles and overlapping work](fitness.md)
+with separate faults where applicable. Report which checks block changes
+and which depend on review.
 
 **6. Reuse.** Review similar logic that token matching can miss.
 Offer [optional semantic clone review](static-analysis.md#optional-semantic-clone-review)

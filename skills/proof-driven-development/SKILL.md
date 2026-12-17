@@ -36,8 +36,9 @@ Before builds or tool runs, follow [operations.md](references/operations.md).
    catalog entries, decision records and limits. Search by topic.
 2. **Define.** Catalog new, changed or retired behaviors before code as [entry.md](references/entry.md) says.
 3. **Place.** Name the owning module, files and public interfaces used.
-   Read [architecture.md](references/architecture.md) when the structure is
-   undocumented or you are choosing or changing the project layout.
+   Use [architecture.md](references/architecture.md) for missing or changing
+   maps. For new responsibilities, dependencies, shared state, delayed work
+   or retained resources, run the [review](references/fitness.md) first.
    Stop and ask on architecture conflicts.
 4. **Decide.** Write a record first for a new dependency, boundary, pattern or
    exception, from [the template](assets/decision-record.md). A boundary or an
@@ -91,8 +92,7 @@ missing skill. This skill wins where the two disagree.
 
 - [behavior-catalog.md](references/behavior-catalog.md): to annotate code,
   trace, build a catalog or plan a rewrite.
-- [architecture.md](references/architecture.md): also to choose a structure, or
-  add a module or a slice that has no close example.
+- [architecture.md](references/architecture.md) for new layouts or modules.
 - [principles.md](references/principles.md): when a choice is unclear.
 - [evidence.md](references/evidence.md): when asked for the research.
 - [stacks/](references/stacks/): one file, to map controls to a stack.

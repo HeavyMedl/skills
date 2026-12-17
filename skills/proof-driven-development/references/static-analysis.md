@@ -37,6 +37,8 @@ Record any missing capability and its impact. Use the agreed adoption stage.
 - Enforce clone detection, size limits, dependency approval and module
   boundaries separately. Probe cross-file copies and forbidden imports.
   Check that new files enter the build and scans. Detect empty inputs.
+  Test [dependency direction and cycles](fitness.md#make-the-boundary-testable)
+  independently. Record which edges and languages the analyzer can see.
 - Start with measured values. Refactor outliers or record narrow exceptions
   with reasons and removal conditions. Reject new debt and stale exceptions.
   Keep threshold changes reviewable. Never raise a limit to pass a change.

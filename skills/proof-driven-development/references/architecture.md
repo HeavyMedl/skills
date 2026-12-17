@@ -107,3 +107,6 @@ use an import checker:
 
 Prove it: add one forbidden import, and watch the check fail. An import check
 does not see shared tables, events or copied rules. Look for those in review.
+
+Before extending a component, use the [review questions and tests](fitness.md)
+for dependencies, cancellation and overlapping work.
